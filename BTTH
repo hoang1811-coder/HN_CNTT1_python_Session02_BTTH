@@ -1,0 +1,26 @@
+# Khai báo các biến thông tin bệnh nhân cho người đùng nhập dữ liệu
+patient_name = input("Mời nhập tên bệnh nhân : ")
+birth_year = int(input("Mời nhập năm sinh : "))
+sick_days = int (input("Mời nhập số ngày bị bệnh : "))
+temperature = float (input("Số ngày bị bệnh : "))
+medical_fee = float(input("Nhập chi phí bị bệnh : "))
+
+# validate dữ liệu
+if patient_name == "" or (birth_year < 1900 and birth_year > 2026)  or (temperature < 30 or temperature > 45) or (medical_fee <= 0) or (sick_days < 0) :
+    print("Dữ liệu nhập không hợp lệ")
+else :
+    age = 2026 - birth_year
+    print("Tuổi bệnh nhân là : ", age)
+    print("Phụ phí : ", medical_fee * 0.1)
+    print("Tổng chi phí : ",medical_fee + medical_fee * 0.1 )
+    # phân loại tình trạng sức khoẻ
+    if temperature > 38 and sick_days > 3:
+        print("Nguy hiểm ")
+    elif temperature > 38 :
+        print("Sốt cao")
+    elif temperature > 37.5:
+        print("Sốt nhẹ")
+    else :
+        print("Bình thường")
+    # phân loại mức độ ưu tiên
+    # Đánh giá chi phí 
